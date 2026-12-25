@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Tokyo Matcha";
+  src: url("/fonts/tokyo-matcha.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Singkong";
+  src: url("/fonts/singkong.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fawn Script";
+  src: url("/fonts/fawn.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Reality Check";
+  src: url("/fonts/reality-check.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Action Comics Black";
+  src: url("/fonts/action-comics-black.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Fawn Script", "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Singkong", "Rubik", "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mega: "Tokyo Matcha", "Rubik", "Poppins", system-ui, sans-serif;
+  --font-serif: "Singkong", "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #050814;
+  --color-navy-900: #070b19;
+  --color-navy-800: #0d1224;
+  --color-navy-700: #141c36;
+  --color-electric-500: #FF9F1C;
+  --color-electric-400: #FFC145;
+  --color-violet-500: #F97316;
+  --color-violet-400: #FF9F1C;
+  --color-ember-500: #E84B24;
+  --color-ember-400: #F97316;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Brand — Foodie Color Psychology (Appetite Red + Energetic Orange + Warm Yellow) */
+  --primary: #E63946;
+  --primary-deep: #9B1B2B;
+  --primary-hover: #C81E2E;
+  --secondary: #F59E0B;
+  --accent-sky: #F97316;
+  --success: #249B62;
+  --deep-green: #116B3A;
+  --offer-highlight: #FBBF24;
+
+  /* Backgrounds */
+  --bg-main: #FFFFFF;
+  --bg-hero: #7F1222;
+  --bg-cream: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-peach: #FFF5F2;
+  --bg-coral: #FFE8E0;
+  --bg-mint: #EAF5EB;
+  --bg-yellow: #FCF5DB;
+
+  /* Typography */
+  --text-primary: #111111;
+  --text-heading: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+
+  /* Borders & Effects */
+  --border: #E5E5E5;
+  --shadow: 0 10px 32px rgba(17, 17, 17, 0.06);
+  --shadow-hover: 0 16px 40px rgba(17, 17, 17, 0.12);
+  --radius-card: 18px;
+  --radius-button: 9999px;
+
+  /* Semantic aliases */
+  --bg-canvas: var(--bg-main);
+  --bg-elevated: var(--bg-card);
+  --bg-elevated-strong: var(--bg-card);
+  --bg-subtle: var(--bg-coral);
+  --border-glass: var(--border);
+  --border-glass-highlight: rgba(249, 115, 22, 0.3);
+  --shadow-glass: var(--shadow);
+  --shadow-glow-accent: 0 12px 28px -8px rgba(249, 115, 22, 0.34);
+  --shadow-glow-brand: 0 12px 28px -8px rgba(255, 159, 28, 0.28);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #070c14;
+  --bg-elevated: rgba(12, 20, 32, 0.68);
+  --bg-elevated-strong: rgba(15, 25, 40, 0.86);
+  --bg-subtle: rgba(255, 255, 255, 0.06);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-glass: rgba(236, 208, 111, 0.14);
+  --border-glass-highlight: rgba(39, 121, 167, 0.45);
+  --shadow-glass: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(236, 208, 111, 0.12);
+  --shadow-glow-accent: 0 16px 40px -10px rgba(209, 72, 54, 0.45);
+  --shadow-glow-brand: 0 16px 40px -10px rgba(39, 121, 167, 0.42);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  html:not(.dark) body {
+    background-image: none;
+    background-color: var(--bg-main);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: var(--text-heading);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
+}
+
+/* Clean restaurant card & surface utilities */
+@layer components {
+  .glass-surface {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .glass-surface-strong {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .glass-input {
+    background: var(--bg-elevated-strong);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(232, 75, 36, 0.55);
+    box-shadow: 0 0 0 3px rgba(232, 75, 36, 0.14);
+  }
+
+  .glass-border-glow {
+    position: relative;
+  }
+}
+
+.glass-border-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 159, 28, 0.6),
+    rgba(255, 225, 194, 0.55),
+    rgba(232, 75, 36, 0.55)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.glass-border-glow:hover::before {
+  opacity: 1;
+}
+
+/* Ambient mesh backdrop */
+.ambient-mesh {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(39, 121, 167, 0.28), transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(209, 72, 54, 0.22), transparent 40%),
+    radial-gradient(circle at 72% 82%, rgba(236, 208, 111, 0.16), transparent 44%),
+    radial-gradient(circle at 22% 85%, rgba(39, 121, 167, 0.15), transparent 40%);
+}
+
+html:not(.dark) .ambient-mesh {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 225, 194, 0.35), transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(255, 240, 233, 0.45), transparent 42%),
+    radial-gradient(circle at 50% 60%, rgba(255, 240, 201, 0.28), transparent 50%);
+}
+
+/* Subtle architectural grid for corporate office aesthetic */
+.office-grid-overlay {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+/* Lightweight floating ingredient animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes sway-leaf {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+  }
+  35% {
+    transform: translate3d(4px, -7px, 0) rotate(4deg) scale(1.02);
+  }
+  70% {
+    transform: translate3d(-3px, -4px, 0) rotate(-1deg) scale(0.99);
+  }
+}
+
+@keyframes natural-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(5px, -9px, 0) rotate(3.5deg);
+  }
+  66% {
+    transform: translate3d(-4px, -4px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes natural-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-6px, -8px, 0) rotate(-4deg);
+  }
+  75% {
+    transform: translate3d(4px, -3px, 0) rotate(2.5deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 7.5s ease-in-out infinite;
+}
+
+.animate-sway-leaf {
+  animation: sway-leaf 6.5s ease-in-out infinite;
+}
+
+/* Shimmer animation for loading skeletons */
+@keyframes glass-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  animation: glass-shimmer 1.6s infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hotel 6000 Scalloped Postage Stamp Card & Editorial Utilities */
+.font-editorial {
+  font-family: "Singkong", var(--font-serif);
+}
+
+button,
+[role="button"] {
+  font-family: "Singkong", var(--font-display);
+}
+
+.font-mega {
+  font-family: var(--font-mega);
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+.font-logo {
+  font-family: "Reality Check", var(--font-mega);
+}
+
+.font-watermark {
+  font-family: "Action Comics Black", var(--font-mega);
+}
+
+.stamp-card {
+  --stamp-hole: 1rem;
+  --stamp-spacing: 3.6rem;
+  mask-image:
+    radial-gradient(circle at 0 var(--stamp-spacing), transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 1px)),
+    radial-gradient(circle at 100% var(--stamp-spacing), transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 1px)),
+    radial-gradient(circle at var(--stamp-spacing) 0, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 1px)),
+    radial-gradient(circle at var(--stamp-spacing) 100%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 1px));
+  mask-size: 100% var(--stamp-spacing), 100% var(--stamp-spacing), var(--stamp-spacing) 100%, var(--stamp-spacing) 100%;
+  mask-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-position: left top, right top, left top, left bottom;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
